@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AskBox } from "./ask-box";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { useLanguage } from "./language-provider";
+import { HollySprig, SantaHat, HolidayAssistantLabel } from "./holiday-theme";
 
 const BOARDS = [
   { to: "/board/parent", label: "家长看板", en: "Parents", icon: Users, subtitle: "看得懂、用得上", subtitleEn: "Clear and practical", description: "吃了什么、留样多久、碗筷哪天消毒，每条都能看算式。", descriptionEn: "Menus, food sample retention and disinfection, with calculations for every metric." },
@@ -14,7 +15,7 @@ const BOARDS = [
 export function BoardSidebar() {
   const { t } = useLanguage();
   return (
-    <aside className="no-print sticky top-14 h-[calc(100dvh-3.5rem)] overflow-y-auto border-r border-border bg-card/60 px-2 py-6 md:px-4">
+    <aside className="holiday-sidebar no-print sticky top-14 h-[calc(100dvh-3.5rem)] overflow-y-auto border-r border-border bg-card/60 px-2 py-6 md:px-4">
       <p className="mb-4 hidden px-3 text-xs font-medium tracking-wide text-muted-foreground md:block">{t("看板入口", "Dashboards")}</p>
       <nav aria-label={t("看板导航", "Dashboard navigation")} className="space-y-3">
         {BOARDS.map(({ to, label, en, icon: Icon, subtitle, subtitleEn, description, descriptionEn }) => (
@@ -23,6 +24,7 @@ export function BoardSidebar() {
             activeProps={{ className: "bg-accent text-primary" }}>
             <div className="flex flex-col items-center gap-2 md:flex-row md:gap-2.5">
               <Icon className="size-5 shrink-0" />
+              <span className="hidden md:inline-flex"><HollySprig /></span>
               <span className="whitespace-nowrap text-[11px] font-semibold md:text-sm">{t(label, en)}</span>
             </div>
             <span className="hidden text-xs font-medium md:block">{t(subtitle, subtitleEn)}</span>
@@ -45,11 +47,13 @@ export function FloatingAssistant() {
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <button type="button" aria-label={open ? t("关闭 AI 对话", "Close AI chat") : t("打开 AI 对话", "Open AI chat")} title={t("AI 对话", "AI chat")}
-            className="flex size-14 flex-col items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-reduce:transform-none sm:size-16">
+            className="relative flex size-14 flex-col items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-reduce:transform-none sm:size-16">
+            <SantaHat className="-top-4 -right-1 w-10 rotate-12" />
             {open ? <X className="size-6" /> : <><MessageCircle className="size-6" /><span className="mt-0.5 text-[10px] font-medium">{t("AI 对话", "AI chat")}</span></>}
           </button>
         </PopoverTrigger>
         <PopoverContent side="top" align="end" sideOffset={12} className="no-print max-h-[calc(100dvh-8rem)] w-[min(360px,calc(100vw-2rem))] overflow-y-auto rounded-2xl border-0 bg-card p-2 shadow-card">
+          <HolidayAssistantLabel />
           <AskBox suggestions={[t("金华留样时长不达标最多的 10 家食堂", "Which 10 Jinhua canteens have the most sample retention issues?"), t("本月风险分最高的 5 家食堂", "Which 5 canteens have the highest risk scores this month?"), t("现在接入了哪些数据？", "What datasets are currently connected?")]} />
           <Link to="/chat" onClick={() => setOpen(false)} className="mt-1 flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-primary hover:bg-surface focus-visible:outline-2 focus-visible:outline-ring">
             {t("进入 AI 对话 · 查看历史会话", "Open AI chat · Conversation history")}<ArrowRight className="size-4" />

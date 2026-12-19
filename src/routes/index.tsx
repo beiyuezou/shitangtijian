@@ -5,6 +5,7 @@ import { getOverview } from "@/lib/data.functions";
 import { METRICS, pct } from "@/lib/scoring";
 import { IssueTag, LightBadge, METRIC_EN, SampleBadge, useMonthLabel } from "@/components/checkup";
 import { useLanguage } from "@/components/language-provider";
+import { HolidayBanner } from "@/components/holiday-theme";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
@@ -57,6 +58,7 @@ function Overview() {
   const { status, report } = data;
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 sm:py-10">
+      <HolidayBanner />
       <section className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
           <div className="mb-3 flex flex-wrap items-center gap-2">{status.hasSample && <SampleBadge />}<span className="chip">{t("数据为历史记录，不是实时监控", "Historical data, not live monitoring")}{report ? t(`，截止 ${report.cutoff}`, ` · as of ${report.cutoff}`) : ""}</span></div>
@@ -138,14 +140,14 @@ function Overview() {
 
 function Stat({ label, value, sub, tone }: { label: string; value: string; sub: string; tone?: "red" | "yellow" }) {
   return (
-    <div className={tone === "red" ? "relative overflow-hidden rounded-xl bg-status-red-soft shadow-card p-4 pl-5 sm:p-5 sm:pl-6" : "rounded-xl bg-card shadow-card p-4 sm:p-5"}>
+    <div className={tone === "red" ? "relative min-w-0 overflow-hidden rounded-xl bg-status-red-soft shadow-card p-4 pl-5 sm:p-5 sm:pl-6" : "min-w-0 rounded-xl bg-card shadow-card p-4 sm:p-5"}>
       {tone === "red" && <span className="absolute inset-y-0 left-0 w-1 bg-status-red" aria-hidden="true" />}
-      <div className="flex items-center gap-1.5 text-xs font-medium text-foreground/70">
+      <div className="flex items-center gap-1.5 text-xs font-medium text-foreground/70 [overflow-wrap:anywhere]">
         {tone && <span className={tone === "red" ? "size-2 rounded-full bg-status-red" : "size-2 rounded-full bg-status-yellow"} />}
         {label}
       </div>
       <div className="num mt-2 text-[28px] leading-none font-semibold tracking-tight sm:text-[32px]">{value}</div>
-      <div className="mt-2 text-xs text-muted-foreground">{sub}</div>
+      <div className="mt-2 text-xs text-muted-foreground [overflow-wrap:anywhere]">{sub}</div>
     </div>
   );
 }

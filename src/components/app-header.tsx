@@ -5,6 +5,7 @@ import { BrandMark } from "./checkup";
 import { supabase } from "@/integrations/supabase/client";
 import { useRoles } from "@/hooks/use-roles";
 import { LanguageSwitch, useLanguage } from "./language-provider";
+import { HolidaySwitch, SantaHat } from "./holiday-theme";
 
 const NAV = [
   { to: "/", label: "总览", en: "Overview" },
@@ -26,10 +27,10 @@ export function AppHeader() {
     void navigate({ to: "/auth", replace: true });
   };
   return (
-    <header className="no-print sticky top-0 z-30 border-b border-border bg-linear-to-b from-sage/80 to-background/90 backdrop-blur">
+    <header className="holiday-header no-print sticky top-0 z-30 border-b border-border bg-linear-to-b from-sage/80 to-background/90 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-3 sm:gap-4 sm:px-4">
         <Link to="/" className="flex shrink-0 items-center gap-2">
-          <BrandMark className="size-6" />
+          <span className="relative"><BrandMark className="size-6" /><SantaHat className="-top-3 -right-2 w-7 -rotate-12" /></span>
           <span className="hidden text-[15px] font-semibold tracking-tight lg:inline">MealSafe</span>
         </Link>
         <nav aria-label={t("主导航", "Main navigation")} className="-mx-1 flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto text-sm [scrollbar-width:none]">
@@ -55,6 +56,7 @@ export function AppHeader() {
           )}
         </div>
         <LanguageSwitch />
+        <HolidaySwitch />
       </div>
     </header>
   );

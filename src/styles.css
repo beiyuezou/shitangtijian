@@ -82,6 +82,8 @@
   --shadow-card: var(--shadow-card);
   --color-sage: var(--sage);
   --color-surface: var(--surface);
+  --color-holiday-berry: var(--holiday-berry);
+  --color-holiday-gold: var(--holiday-gold);
   --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
@@ -132,6 +134,8 @@
   --shadow-card: 0 8px 32px rgba(44, 36, 22, 0.08);
   --sage: oklch(0.94 0.012 135);
   --surface: oklch(0.968 0.007 80);
+  --holiday-berry: oklch(0.48 0.16 23);
+  --holiday-gold: oklch(0.72 0.08 85);
 }
 
 .dark {
@@ -231,4 +235,32 @@
   transition: transform 220ms ease-out, box-shadow 220ms ease-out, background-color 220ms ease-out;
   &:hover { transform: translateY(-2px); }
   @media (prefers-reduced-motion: reduce) { &:hover { transform: none; } }
+}
+
+/* Decorations only: no overrides of metric, status, chart or risk tokens. */
+.holiday-theme .holiday-header {
+  background: linear-gradient(110deg, var(--sage), var(--background) 65%, oklch(0.94 0.025 85));
+}
+.holiday-theme .holiday-sidebar {
+  background: linear-gradient(180deg, oklch(0.95 0.018 150), var(--card) 65%);
+}
+.holiday-theme .holiday-sidebar nav a:hover { background-color: var(--sage); }
+.holiday-banner {
+  background: linear-gradient(110deg, var(--sage), var(--card) 65%, oklch(0.96 0.02 85));
+}
+.holiday-flake {
+  top: -10px;
+  border-radius: 50%;
+  background: oklch(0.78 0.025 150 / 0.35);
+  animation: holiday-fall linear infinite;
+  will-change: transform;
+}
+@keyframes holiday-fall {
+  from { transform: translate3d(0, -10px, 0); }
+  to { transform: translate3d(var(--snow-drift), 105dvh, 0); }
+}
+@media (max-width: 639px) { .holiday-flake:nth-child(n+11) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .holiday-snow { display: none; } }
+@media print {
+  .holiday-theme .holiday-header, .holiday-theme .holiday-sidebar { background: none; }
 }

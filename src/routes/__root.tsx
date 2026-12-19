@@ -14,6 +14,7 @@ import { AppHeader } from "../components/app-header";
 import { SiteFooter } from "../components/site-footer";
 import { BoardSidebar, FloatingAssistant } from "../components/workspace-navigation";
 import { LanguageProvider } from "../components/language-provider";
+import { HolidayProvider, SnowFall } from "../components/holiday-theme";
 import { supabase } from "@/integrations/supabase/client";
 import { Toaster } from "../components/ui/sonner";
 import appCss from "../styles.css?url";
@@ -141,6 +142,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
+      <HolidayProvider>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <AppHeader />
       <div className="workspace-layout grid grid-cols-[76px_minmax(0,1fr)] md:grid-cols-[208px_minmax(0,1fr)]">
@@ -151,7 +153,9 @@ function RootComponent() {
         </div>
       </div>
       <FloatingAssistant />
+      <SnowFall />
       <Toaster />
+      </HolidayProvider>
       </LanguageProvider>
     </QueryClientProvider>
   );
